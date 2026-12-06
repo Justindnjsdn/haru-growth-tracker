@@ -1,0 +1,16 @@
+{
+  "name": "하루의 조각 — 나의 성장 기록",
+  "short_name": "하루의 조각",
+  "description": "삼성노트에 일기를 쓴 날과 나의 작은 성장을 기록해요.",
+  "lang": "ko-KR",
+  "start_url": "./index.html#today",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6f5ef",
+  "theme_color": "#f6f5ef",
+  "icons": [
+    { "src": "./icon-192.svg", "sizes": "192x192", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "./icon-512.svg", "sizes": "512x512", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

@@ -1,0 +1,5 @@
+# The app keeps user records in browser storage. Never commit exported backups.
+haru-growth-backup-*.json
+*-backup-*.json
+Thumbs.db
+.DS_Store

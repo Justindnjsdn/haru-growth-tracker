@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f6f5ef" />
+    <meta name="description" content="일기, 독서, 운동과 배움의 순간을 기록하고 나의 성장을 확인해요." />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <title>하루의 조각</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#today" aria-label="하루의 조각 홈">
+          <span class="brand-mark">✳</span>
+          <span>하루의 조각</span>
+        </a>
+        <div class="topbar-actions">
+        <button class="icon-button" data-action="open-add" aria-label="활동 추가" title="활동 추가">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <button class="backup-top-button" id="backup-button" aria-label="기록 백업 및 복원" title="기록 백업 및 복원">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg><span>백업</span>
+        </button>
+        </div>
+      </header>
+
+      <main id="app-content" aria-live="polite"></main>
+
+      <nav class="tabbar" aria-label="주요 메뉴">
+        <a href="#today" data-tab="today" class="tab active">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.5 12 3l8.5 7.5M5.5 9v11h13V9M9 20v-6h6v6"/></svg><span>오늘</span>
+        </a>
+        <a href="#calendar" data-tab="calendar" class="tab">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M8 3v4m8-4v4M4 10h16"/></svg><span>달력</span>
+        </a>
+        <a href="#growth" data-tab="growth" class="tab">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5V12m5 7.5V5m5 14.5v-9m5 9V8"/><path d="M2.5 21h19"/></svg><span>성장</span>
+        </a>
+        <a href="#notes" data-tab="notes" class="tab">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h14v15H5zM8 8h8M8 12h8m-8 4h5"/></svg><span>메모</span>
+        </a>
+      </nav>
+    </div>
+
+    <dialog id="activity-dialog" class="backup-dialog activity-dialog">
+      <form method="dialog" class="dialog-close-row"><button class="icon-button" aria-label="닫기">×</button></form>
+      <div class="dialog-icon">✦</div>
+      <p class="eyebrow">나만의 성장 목록</p>
+      <h2>활동 추가</h2>
+      <p class="dialog-copy">기록하고 싶은 습관이나 활동을 추가해 보세요. 예: 산책, 스트레칭, 그림 그리기</p>
+      <form id="activity-form" class="activity-form">
+        <label for="activity-name">활동 이름</label>
+        <input id="activity-name" name="name" maxlength="28" placeholder="예: 아침 산책" autocomplete="off" required />
+        <label>활동 이모지 <span>(선택)</span></label>
+        <div id="emoji-picker" class="emoji-picker" aria-label="기본 이모지">
+          <div class="emoji-group"><span>공부·기록</span><div class="emoji-options">
+            <button type="button" data-emoji="📚" aria-label="책">📚</button><button type="button" data-emoji="📖" aria-label="펼친 책">📖</button><button type="button" data-emoji="✍️" aria-label="글쓰기">✍️</button><button type="button" data-emoji="📝" aria-label="메모">📝</button><button type="button" data-emoji="🗣️" aria-label="말하기">🗣️</button><button type="button" data-emoji="🎓" aria-label="공부">🎓</button><button type="button" data-emoji="📓" aria-label="노트">📓</button><button type="button" data-emoji="📒" aria-label="공책">📒</button><button type="button" data-emoji="🧠" aria-label="생각">🧠</button><button type="button" data-emoji="💡" aria-label="아이디어">💡</button><button type="button" data-emoji="🔬" aria-label="탐구">🔬</button><button type="button" data-emoji="💻" aria-label="컴퓨터">💻</button><button type="button" data-emoji="🌐" aria-label="세계">🌐</button><button type="button" data-emoji="🇬🇧" aria-label="영어">🇬🇧</button><button type="button" data-emoji="📅" aria-label="일정">📅</button><button type="button" data-emoji="🔎" aria-label="조사">🔎</button>
+          </div></div>
+          <div class="emoji-group"><span>운동·건강</span><div class="emoji-options">
+            <button type="button" data-emoji="🏋️" aria-label="헬스">🏋️</button><button type="button" data-emoji="🥊" aria-label="복싱">🥊</button><button type="button" data-emoji="🏃" aria-label="달리기">🏃</button><button type="button" data-emoji="🧘" aria-label="요가">🧘</button><button type="button" data-emoji="🚴" aria-label="자전거">🚴</button><button type="button" data-emoji="💪" aria-label="근력 운동">💪</button><button type="button" data-emoji="⚽" aria-label="축구">⚽</button><button type="button" data-emoji="🏀" aria-label="농구">🏀</button><button type="button" data-emoji="🎾" aria-label="테니스">🎾</button><button type="button" data-emoji="🏊" aria-label="수영">🏊</button><button type="button" data-emoji="🥋" aria-label="무술">🥋</button><button type="button" data-emoji="🏆" aria-label="목표 달성">🏆</button><button type="button" data-emoji="🥗" aria-label="건강한 식사">🥗</button><button type="button" data-emoji="💧" aria-label="물 마시기">💧</button><button type="button" data-emoji="😴" aria-label="수면">😴</button><button type="button" data-emoji="🧗" aria-label="클라이밍">🧗</button>
+          </div></div>
+          <div class="emoji-group"><span>주식·금융</span><div class="emoji-options">
+            <button type="button" data-emoji="📈" aria-label="상승 차트">📈</button><button type="button" data-emoji="📉" aria-label="하락 차트">📉</button><button type="button" data-emoji="💹" aria-label="주식 그래프">💹</button><button type="button" data-emoji="💰" aria-label="돈">💰</button><button type="button" data-emoji="🪙" aria-label="동전">🪙</button><button type="button" data-emoji="🏦" aria-label="은행">🏦</button><button type="button" data-emoji="💳" aria-label="카드">💳</button><button type="button" data-emoji="📊" aria-label="막대 그래프">📊</button><button type="button" data-emoji="🧮" aria-label="계산">🧮</button><button type="button" data-emoji="💼" aria-label="경제">💼</button><button type="button" data-emoji="🏛️" aria-label="기관">🏛️</button><button type="button" data-emoji="📰" aria-label="경제 뉴스">📰</button><button type="button" data-emoji="🔔" aria-label="알림">🔔</button><button type="button" data-emoji="👛" aria-label="지갑">👛</button>
+          </div></div>
+          <div class="emoji-group"><span>생활·취미</span><div class="emoji-options">
+            <button type="button" data-emoji="🚶" aria-label="산책">🚶</button><button type="button" data-emoji="🎨" aria-label="그림">🎨</button><button type="button" data-emoji="🎹" aria-label="피아노">🎹</button><button type="button" data-emoji="🎧" aria-label="음악 감상">🎧</button><button type="button" data-emoji="🎸" aria-label="기타">🎸</button><button type="button" data-emoji="🧹" aria-label="정리">🧹</button><button type="button" data-emoji="🍳" aria-label="요리">🍳</button><button type="button" data-emoji="🧶" aria-label="뜨개질">🧶</button><button type="button" data-emoji="📷" aria-label="사진">📷</button><button type="button" data-emoji="🌱" aria-label="성장">🌱</button><button type="button" data-emoji="🪴" aria-label="식물">🪴</button><button type="button" data-emoji="🧺" aria-label="집안일">🧺</button><button type="button" data-emoji="✨" aria-label="반짝임">✨</button><button type="button" data-emoji="🌈" aria-label="무지개">🌈</button><button type="button" data-emoji="🐕" aria-label="강아지">🐕</button><button type="button" data-emoji="✈️" aria-label="여행">✈️</button>
+          </div></div>
+        </div>
+        <div class="emoji-input-wrap"><input id="activity-icon" name="icon" type="text" maxlength="8" placeholder="목록에 없으면 직접 입력" autocomplete="off" aria-label="다른 이모지 직접 입력" /><span aria-hidden="true">☺</span></div>
+        <p class="input-hint">위의 이모지를 누르거나, 다른 이모지를 직접 입력해도 돼요.</p>
+        <button class="primary-button full" type="submit">활동 추가하기</button>
+      </form>
+      <div id="archived-list" class="archived-list"></div>
+    </dialog>
+
+    <dialog id="deadline-dialog" class="backup-dialog deadline-dialog">
+      <form method="dialog" class="dialog-close-row"><button class="icon-button" aria-label="닫기">×</button></form>
+      <div class="dialog-icon">⌛</div>
+      <p class="eyebrow">잊지 않고 싶은 날짜</p>
+      <h2>D-day 추가</h2>
+      <p class="dialog-copy">시험이나 새 목표의 이름과 날짜를 적어 두세요. 남은 날이 오늘 화면에 표시됩니다.</p>
+      <form id="deadline-form" class="activity-form">
+        <label for="deadline-name">목표 또는 시험 이름</label>
+        <input id="deadline-name" name="name" maxlength="40" placeholder="예: 영어 시험, 하프 마라톤" autocomplete="off" required />
+        <label for="deadline-date">날짜</label>
+        <input id="deadline-date" name="date" type="date" required />
+        <button class="primary-button full" type="submit">D-day 저장</button>
+      </form>
+    </dialog>
+
+    <dialog id="delete-activity-dialog" class="backup-dialog delete-dialog">
+      <form method="dialog" class="dialog-close-row"><button class="icon-button" aria-label="닫기">×</button></form>
+      <div class="dialog-icon delete-icon">−</div>
+      <p class="eyebrow">활동 목록 정리</p>
+      <h2><span id="delete-activity-name"></span> 활동을 삭제할까요?</h2>
+      <p class="dialog-copy">오늘부터 활동 목록에서 숨깁니다. 지금까지의 기록은 보관되며, 활동 추가 메뉴에서 언제든 복원할 수 있어요.</p>
+      <button class="primary-button full delete-confirm" id="confirm-delete-button" type="button">활동 삭제</button>
+      <form method="dialog"><button class="secondary-button full cancel-delete" type="submit">취소</button></form>
+    </dialog>
+
+    <dialog id="activity-note-dialog" class="backup-dialog activity-note-dialog">
+      <form method="dialog" class="dialog-close-row"><button class="icon-button" aria-label="닫기">×</button></form>
+      <div class="dialog-icon" id="activity-note-icon">✎</div>
+      <p class="eyebrow" id="activity-note-date"></p>
+      <h2><span id="activity-note-name"></span> 코멘트</h2>
+      <p class="dialog-copy">이 활동을 하고 어떤 생각이 들었는지 남겨 보세요.</p>
+      <textarea id="activity-note-text" class="activity-note-text" maxlength="1000" placeholder="간단한 느낌이나 기억하고 싶은 점을 적어 보세요." rows="6"></textarea>
+      <p class="input-hint"><span id="activity-note-count">0</span> / 1,000자 · 이 메모는 이 기기에 저장됩니다.</p>
+      <button class="primary-button full" id="save-activity-note" type="button">메모 저장</button>
+      <form method="dialog"><button class="secondary-button full cancel-delete" type="submit">취소</button></form>
+    </dialog>
+
+    <dialog id="backup-dialog" class="backup-dialog">
+      <form method="dialog" class="dialog-close-row"><button class="icon-button" aria-label="닫기">×</button></form>
+      <div class="dialog-icon">↗</div>
+      <p class="eyebrow">내 기록은 내 기기에</p>
+      <h2>기록 백업</h2>
+      <p class="dialog-copy">활동 기록과 D-day는 이 기기에 저장돼요. 백업 파일을 카톡이나 메일로 컴퓨터에 보내고, 같은 앱에서 불러오면 기록을 옮길 수 있어요.</p>
+      <button class="primary-button full" id="export-button">백업 파일 저장</button>
+      <label class="secondary-button full file-button">백업 파일 불러오기<input id="import-input" type="file" accept="application/json,.json" hidden /></label>
+      <p class="privacy-note">파일에는 활동 체크, 활동별 코멘트, 활동 순서, 이모지와 목표 D-day가 포함됩니다. 삼성노트 일기 내용은 저장하지 않아요. 불러온 기록은 현재 기록에 합쳐집니다.</p>
+      <p id="backup-message" class="backup-message" role="status"></p>
+    </dialog>
+    <div id="toast" class="toast" role="status"></div>
+    <script src="app.js" defer></script>
+  </body>
+</html>

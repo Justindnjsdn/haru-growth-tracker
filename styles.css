@@ -242,6 +242,10 @@ h1 { margin: 7px 0 0; font-size: clamp(27px, 7vw, 34px); line-height: 1.2; lette
 .archive-row { min-height: 43px; display: flex; align-items: center; gap: 8px; padding: 5px 0; border-top: 1px solid #f0f0eb; font-size: 11px; }
 .archive-row .date-activity-icon { width: 26px; height: 26px; font-size: 14px; }
 .archive-row button { margin-left: auto; padding: 7px 10px; border: 0; border-radius: 9px; color: var(--green); background: var(--green-soft); font-size: 10px; font-weight: 700; cursor: pointer; }
+.managed-activity-row { min-height: 43px; display: flex; align-items: center; gap: 7px; padding: 5px 0; border-top: 1px solid #f0f0eb; font-size: 11px; }
+.managed-activity-row .date-activity-icon { width: 26px; height: 26px; flex: 0 0 26px; font-size: 14px; }
+.managed-activity-name { min-width: 0; flex: 1 1 auto; overflow-wrap: anywhere; }
+.managed-activity-row button { flex: 0 0 auto; padding: 7px 9px; border: 0; border-radius: 9px; color: var(--green); background: var(--green-soft); font-size: 9px; font-weight: 700; cursor: pointer; }
 .delete-icon { color: #a95946; background: #f7e9e4; }
 .delete-confirm { background: #a95946; }
 .cancel-delete { margin-top: 8px; }

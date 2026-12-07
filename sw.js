@@ -1,4 +1,4 @@
-const CACHE_NAME = 'haru-growth-shell-v1';
+const CACHE_NAME = 'haru-growth-shell-v2';
 const SHELL = ['./', './index.html', './styles.css', './app.js', './manifest.webmanifest', './icon.svg', './icon-192.svg', './icon-512.svg'];
 
 self.addEventListener('install', (event) => {

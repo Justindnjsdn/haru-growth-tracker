@@ -259,13 +259,13 @@ function showToast(message) {
 }
 
 function renderActivityManager() {
-  const list = document.getElementById('archived-list');
-  if (!list) return;
-  if (!state.archivedActivities.length) {
-    list.innerHTML = '<p class="archive-empty">삭제한 활동이 여기에 보관돼요.</p>';
-    return;
-  }
-  list.innerHTML = `<div class="archive-heading">보관한 활동</div>${state.archivedActivities.map((activity) => `<div class="archive-row"><span class="date-activity-icon">${escapeHTML(activity.icon || '✦')}</span><span>${escapeHTML(activity.name)}</span><button type="button" data-action="restore-activity" data-activity="${escapeHTML(activity.id)}">복원</button></div>`).join('')}`;
+  const managedList = document.getElementById('managed-list');
+  const archivedList = document.getElementById('archived-list');
+  if (!managedList || !archivedList) return;
+  managedList.innerHTML = `<div class="archive-heading">현재 활동 · 이름 수정</div>${state.activities.map((activity) => `<div class="managed-activity-row"><span class="date-activity-icon">${escapeHTML(activity.icon || '✦')}</span><span class="managed-activity-name">${escapeHTML(activity.name)}</span><button type="button" data-action="edit-activity" data-activity="${escapeHTML(activity.id)}">이름 수정</button></div>`).join('') || '<p class="archive-empty">현재 등록된 활동이 없어요.</p>'}`;
+  archivedList.innerHTML = state.archivedActivities.length
+    ? `<div class="archive-heading">보관한 활동</div>${state.archivedActivities.map((activity) => `<div class="managed-activity-row"><span class="date-activity-icon">${escapeHTML(activity.icon || '✦')}</span><span class="managed-activity-name">${escapeHTML(activity.name)}</span><button type="button" data-action="edit-activity" data-activity="${escapeHTML(activity.id)}">이름 수정</button><button type="button" data-action="restore-activity" data-activity="${escapeHTML(activity.id)}">복원</button></div>`).join('')}`
+    : '<p class="archive-empty">삭제한 활동은 여기에 보관돼요.</p>';
 }
 
 function toggleActivity(date, activityId) {
@@ -313,6 +313,16 @@ document.addEventListener('click', (event) => {
     pendingDeleteActivityId = activity;
     document.getElementById('delete-activity-name').textContent = activityToDelete.name;
     document.getElementById('delete-activity-dialog').showModal();
+  }
+  if (action === 'edit-activity') {
+    const activityToEdit = [...state.activities, ...state.archivedActivities].find((item) => item.id === activity);
+    if (!activityToEdit) return;
+    const dialog = document.getElementById('activity-rename-dialog');
+    dialog.dataset.activity = activity;
+    document.getElementById('activity-rename-name').value = activityToEdit.name;
+    dialog.showModal();
+    document.getElementById('activity-rename-name').focus();
+    document.getElementById('activity-rename-name').select();
   }
   if (action === 'restore-activity') {
     const archivedIndex = state.archivedActivities.findIndex((item) => item.id === activity);
@@ -432,6 +442,22 @@ document.getElementById('activity-form').addEventListener('submit', (event) => {
   updateEmojiSelection();
   render();
   showToast(`${name} 활동을 추가했어요`);
+});
+
+document.getElementById('activity-rename-form').addEventListener('submit', (event) => {
+  event.preventDefault();
+  const dialog = document.getElementById('activity-rename-dialog');
+  const activityId = dialog.dataset.activity;
+  const nameInput = document.getElementById('activity-rename-name');
+  const name = nameInput.value.trim();
+  const activityToEdit = [...state.activities, ...state.archivedActivities].find((item) => item.id === activityId);
+  if (!name || !activityToEdit) { nameInput.focus(); return; }
+  activityToEdit.name = name;
+  saveState();
+  dialog.close();
+  renderActivityManager();
+  render();
+  showToast(`활동 이름을 “${name}”으로 바꿨어요`);
 });
 
 document.getElementById('deadline-form').addEventListener('submit', (event) => {
